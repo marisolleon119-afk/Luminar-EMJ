@@ -4,6 +4,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 Cada versión indica la fecha, qué se agregó, qué cambió y qué se corrigió.
 Las solicitudes de cambio se identifican como SC-xx y los defectos como D-xx (ver GDD, sección 10).
 
+## [Sin publicar] — se publicará como 1.0.1
+### Corregido
+- Se eliminaron 7 copias duplicadas que se subieron por error a la raíz; la copia de `chispa.gd`
+  provocaba el error "Class Chispa hides a global script class" (D-20, PR #7).
+- `tests/pruebas.tscn` vuelve a tener Probar Nube desactivado por defecto: con F6 se ejecutan
+  las 40 pruebas sin nube aunque no exista `config.cfg` (D-21, #10).
+
+### Cambiado
+- `herramientas/limpiar_datos_prueba.sql` borra también las sesiones de prueba y comprueba
+  jugadores, partidas y sesiones (#8, PR #9).
+
 ## [1.0.0] — 2026-11-22 · Entrega final
 ### Cambiado
 - Si falta `config.cfg`, el juego muestra "Nube sin configurar (falta config.cfg)" en lugar de un falso
