@@ -22,6 +22,7 @@ func _ready() -> void:
 	%BtnTop.pressed.connect(_cargar.bind("top"))
 	%BtnSemana.pressed.connect(_cargar.bind("semana"))
 	%BtnNivel.pressed.connect(_cargar.bind("nivel"))
+	%BtnRonda3.pressed.connect(_cargar.bind("ronda3"))   # SC-06
 	%BtnVolver.grab_focus()
 	_cargar("top")
 
@@ -37,13 +38,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 # ---------------- Datos (Supabase) ----------------
-func _filtro_query(filtro: String) -> String:
+## Condición extra de la consulta para cada pestaña.
+## Es static para poder probarla sin red (tests/pruebas.gd).
+static func filtro_query(filtro: String) -> String:
 	match filtro:
 		"semana":
 			var hace_7_dias := Time.get_unix_time_from_system() - 7 * 86400
 			return "&fecha_partida=gte." + Time.get_datetime_string_from_unix_time(int(hace_7_dias)) + "Z"
 		"nivel":
 			return "&nivel_alcanzado=eq." + str(Global.nivel_actual)
+		"ronda3":   # SC-06: solo quienes llegaron a la última ronda
+			return "&nivel_alcanzado=eq.3"
 	return ""
 
 
@@ -54,7 +59,7 @@ func _cargar(filtro: String) -> void:
 	estado.text = "Cargando..."
 	estado.add_theme_color_override("font_color", Estilo.TEXTO)
 	mi_posicion.text = ""
-	var extra := _filtro_query(filtro)
+	var extra := filtro_query(filtro)
 
 	# 1) Las 10 mejores, de mayor a menor
 	var r = await Supabase._request(HTTPClient.METHOD_GET,
