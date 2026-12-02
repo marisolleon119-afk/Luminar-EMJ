@@ -70,7 +70,7 @@ alignment = 1
 [node name="BtnTop" type="Button" parent="Centro/Panel/Col/Pestanas"]
 layout_mode = 2
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150.0, 40.0)
+custom_minimum_size = Vector2(132.0, 40.0)
 text = "Top 10"
 toggle_mode = true
 button_group = SubResource("ButtonGroup_1")
@@ -80,7 +80,7 @@ button_pressed = true
 [node name="BtnSemana" type="Button" parent="Centro/Panel/Col/Pestanas"]
 layout_mode = 2
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150.0, 40.0)
+custom_minimum_size = Vector2(132.0, 40.0)
 text = "Esta semana"
 toggle_mode = true
 button_group = SubResource("ButtonGroup_1")
@@ -89,8 +89,17 @@ theme_type_variation = &"BotonPestana"
 [node name="BtnNivel" type="Button" parent="Centro/Panel/Col/Pestanas"]
 layout_mode = 2
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150.0, 40.0)
+custom_minimum_size = Vector2(132.0, 40.0)
 text = "Esta ronda"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_1")
+theme_type_variation = &"BotonPestana"
+
+[node name="BtnRonda3" type="Button" parent="Centro/Panel/Col/Pestanas"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132.0, 40.0)
+text = "Ronda 3"
 toggle_mode = true
 button_group = SubResource("ButtonGroup_1")
 theme_type_variation = &"BotonPestana"
